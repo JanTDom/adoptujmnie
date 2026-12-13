@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import { Shell } from "../components/SiteChrome";
+import { FACEBOOK_URL } from "../../src/site";
+export const metadata: Metadata = { title: "Prywatność", description: "Informacje o prywatności i przetwarzaniu danych na stronie Stowarzyszenia Adoptuj Mnie.", alternates: { canonical: "/prywatnosc" } };
+export default function PrivacyPage() { return <Shell><section className="article section"><h1>Prywatność</h1><div className="prose"><p>Strona Stowarzyszenia Adoptuj Mnie prezentuje informacje o działalności i prowadzi do oficjalnych kanałów kontaktu. Nie korzystamy z reklamowych plików cookies ani narzędzi analityki marketingowej.</p><p>Infrastruktura Vercel przetwarza dane techniczne niezbędne do obsługi połączenia. Panel redakcyjny korzysta z Supabase do uwierzytelniania i przechowywania treści.</p><p>Po przejściu do Facebooka lub RatujemyZwierzaki.pl obowiązują zasady prywatności tych serwisów.</p><a href={FACEBOOK_URL}>Kontakt ze stowarzyszeniem</a></div></section></Shell>; }
