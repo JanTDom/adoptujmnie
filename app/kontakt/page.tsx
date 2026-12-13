@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import { Shell, Button } from "../components/SiteChrome";
+import { DONATE_URL, FACEBOOK_URL } from "../../src/site";
+export const metadata: Metadata = { title: "Kontakt", description: "Skontaktuj się ze Stowarzyszeniem Adoptuj Mnie w sprawie adopcji, domu tymczasowego, wolontariatu lub wsparcia.", alternates: { canonical: "/kontakt" } };
+export default function ContactPage() { return <Shell><section className="article section"><h1>Zacznijmy<br /><em>od rozmowy.</em></h1><p className="lead">Adopcja, dom tymczasowy, wolontariat albo współpraca – napisz, w jakiej sprawie chcesz się skontaktować.</p><Button to={FACEBOOK_URL}>Napisz na Facebooku</Button><div className="contact-details"><a href="mailto:adoptujmnie@wp.pl">adoptujmnie@wp.pl</a><a href="tel:+48722524754">+48 722 524 754</a><p>Dane kontaktowe z oficjalnego profilu stowarzyszenia.</p></div><h2>Chcesz wesprzeć zwierzęta?</h2><p>Skorzystaj z profilu Stowarzyszenia Adoptuj Mnie u operatora zbiórek.</p><Button to={DONATE_URL}>RatujemyZwierzaki.pl</Button></section></Shell>; }
