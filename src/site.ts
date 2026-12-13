@@ -8,6 +8,12 @@ export function absoluteUrl(value: string) {
   return value.startsWith("http") ? value : `${SITE_URL}${value.startsWith("/") ? value : `/${value}`}`;
 }
 
+export function mediaUrl(value: string | null | undefined, fallback = "/hero.jpg") {
+  if (!value) return fallback;
+  if (value.startsWith("http://") || value.startsWith("https://") || value.startsWith("/")) return value;
+  return `/${value}`;
+}
+
 export function seoTitle(title: string) {
   return title.includes("Adoptuj Mnie") ? title : `${title} | Adoptuj Mnie`;
 }
