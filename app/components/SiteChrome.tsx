@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Heart } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, Heart, Menu, X } from "lucide-react";
 import { FACEBOOK_URL, DONATE_URL } from "../../src/site";
 import { mediaUrl } from "../../src/site";
 import SafeImage from "./SafeImage";
@@ -9,7 +12,31 @@ export function Button({ to, children, light = false }: { to: string; children: 
 }
 
 export function Header() {
-  return <header><Link href="/" aria-label="Adoptuj Mnie – strona główna"><SafeImage className="logo" src="/logo.png" fallback="/favicon.png" alt="Stowarzyszenie Adoptuj Mnie" /></Link><nav><Link href="/adoptuj">Adoptuj</Link><Link href="/#pomoc">Jak pomóc</Link><Link href="/#o-nas">O nas</Link><Link href="/kontakt">Kontakt</Link><Button to={DONATE_URL}><Heart size={17} />Wesprzyj</Button></nav></header>;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
+  return <header>
+    <Link href="/" aria-label="Adoptuj Mnie – strona główna" onClick={closeMenu}>
+      <SafeImage className="logo" src="/logo.png" fallback="/favicon.png" alt="Stowarzyszenie Adoptuj Mnie" />
+    </Link>
+    <button
+      className="mobile-toggle"
+      type="button"
+      aria-label={menuOpen ? "Zamknij menu" : "Otwórz menu"}
+      aria-expanded={menuOpen}
+      aria-controls="main-navigation"
+      onClick={() => setMenuOpen((open) => !open)}
+    >
+      {menuOpen ? <X size={25} aria-hidden="true" /> : <Menu size={25} aria-hidden="true" />}
+    </button>
+    <nav id="main-navigation" className={menuOpen ? "open" : ""}>
+      <Link href="/adoptuj" onClick={closeMenu}>Adoptuj</Link>
+      <Link href="/#pomoc" onClick={closeMenu}>Jak pomóc</Link>
+      <Link href="/#o-nas" onClick={closeMenu}>O nas</Link>
+      <Link href="/kontakt" onClick={closeMenu}>Kontakt</Link>
+      <Button to={DONATE_URL}><Heart size={17} />Wesprzyj</Button>
+    </nav>
+  </header>;
 }
 
 export function Footer() {
