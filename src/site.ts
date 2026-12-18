@@ -1,4 +1,4 @@
-export const SITE_URL = "https://adoptumnie.pl";
+export const SITE_URL = "https://adoptujmnie.pl";
 export const SITE_NAME = "Stowarzyszenie Adoptuj Mnie";
 export const FACEBOOK_URL = "https://www.facebook.com/StowarzyszenieAdoptujMnie/";
 export const DONATE_URL = "https://www.ratujemyzwierzaki.pl/adoptujmnie";

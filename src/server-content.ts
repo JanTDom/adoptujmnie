@@ -1,4 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
+import { metadataFor, publishedAtFor, timestampFor } from "./content-date";
+
+export { metadataFor, publishedAtFor } from "./content-date";
 
 export type Entry = {
   id: string;
@@ -16,22 +19,11 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://zstdcfnhrrh
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_DGjF_DvDru-VA3CAcuS_SQ_kl9-rQht";
 const db = createClient(supabaseUrl, supabaseKey);
 
-export function metadataFor(entry: Entry) {
-  if (typeof entry.metadata === "string") {
-    try { return JSON.parse(entry.metadata) as Record<string, string>; } catch { return {}; }
-  }
-  return entry.metadata || {};
-}
-
-export function publishedAtFor(entry: Entry) {
-  return metadataFor(entry).published_at || entry.updated_at || "";
-}
-
 export async function getContent(kind?: string) {
   let query = db.from("content").select("*").eq("status", "published").order("updated_at", { ascending: false });
   if (kind) query = query.eq("kind", kind);
   const { data } = await query;
-  return (data || []) as Entry[];
+  return ((data || []) as Entry[]).sort((a, b) => timestampFor(publishedAtFor(b)) - timestampFor(publishedAtFor(a)));
 }
 
 export async function getContentBySlug(slug: string) {
